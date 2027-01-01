@@ -451,70 +451,7 @@ footer a:hover{color:var(--gold-soft)}
         <p>Tiến độ thanh toán, tỷ lệ vay, thời hạn hỗ trợ lãi suất, điều kiện giải ngân, ưu đãi và văn bản đủ điều kiện bán tại thời điểm giao dịch.</p>
       </div>
     </div>
-    <div class="loan-calculator">
-      <h3>Công cụ ước tính khoản vay</h3>
-      <p class="loan-intro">Nhập giá trị căn hộ, vốn tự có, lãi suất và thời hạn vay để ước tính khoản trả hàng tháng.</p>
-      <div class="loan-field"><label for="loan-price">Giá căn hộ (tỷ đồng)</label><input id="loan-price" type="number" min="0.1" step="0.1" value="6.5"></div>
-      <div class="loan-field"><label for="loan-equity">Vốn tự có (%)</label><input id="loan-equity" type="number" min="0" max="100" step="1" value="30"></div>
-      <div class="loan-field"><label for="loan-rate">Lãi suất năm (%)</label><input id="loan-rate" type="number" min="0" step="0.1" value="8"></div>
-      <div class="loan-field"><label for="loan-years">Thời hạn vay (năm)</label><input id="loan-years" type="number" min="1" max="35" step="1" value="2"></div>
-      <div class="loan-result" aria-live="polite">
-        <div class="loan-result-label">Khoản vay ước tính</div><strong id="loan-amount">4,55 tỷ</strong>
-        <div class="loan-result-label loan-monthly-label">Trả hàng tháng ước tính (gốc + lãi đều)</div><strong id="loan-monthly">205,8 triệu</strong>
-        <p>Kết quả chỉ mang tính minh họa, chưa gồm phí và điều kiện tín dụng ngân hàng.</p>
-      </div>
-    </div>
-  </div>
-</section>
-<style>
-.finance-section{padding:76px 0;background:#f6f9fc;color:#203044;font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
-.finance-container{width:min(1160px,calc(100% - 36px));margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:42px;align-items:center}
-.finance-kicker{color:#176b9b;font-size:13px;font-weight:850;letter-spacing:2px;margin-bottom:12px}
-.finance-copy h2{color:#0d3152;font-size:clamp(30px,3.5vw,42px);line-height:1.2;margin:0 0 18px}
-.finance-lead{color:#64748b;font-size:18px;line-height:1.75;margin:0}
-.finance-note{margin-top:34px;padding:24px 28px;background:#fff;border:1px solid #dce6ee;border-radius:18px;box-shadow:0 8px 25px rgba(13,49,82,.05)}
-.finance-note h3{color:#0d3152;font-size:21px;margin:0 0 12px}
-.finance-note p{color:#64748b;margin:0;line-height:1.7;font-size:16px}
-.loan-calculator{background:#0d3152;color:#fff;border-radius:26px;padding:42px;box-shadow:0 14px 35px rgba(13,49,82,.13)}
-.loan-calculator h3{font-size:clamp(25px,3vw,34px);line-height:1.2;margin:0 0 18px}
-.loan-intro{color:#d2e1ec;font-size:17px;line-height:1.65;margin:0 0 24px}
-.loan-field{margin-bottom:12px}
-.loan-field label{display:block;color:#d2e1ec;font-weight:700;margin-bottom:7px;font-size:14px}
-.loan-field input{display:block;width:100%;min-height:58px;padding:13px 17px;border:1px solid #cbd8e2;border-radius:13px;background:#fff;color:#203044;font-size:19px;outline:none}
-.loan-field input:focus{border-color:#e8c78d;box-shadow:0 0 0 3px rgba(232,199,141,.2)}
-.loan-result{margin-top:22px;padding:24px 26px;border-radius:18px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.2)}
-.loan-result-label{color:#f0f5f8;font-size:16px;margin-bottom:5px}
-.loan-result strong{display:block;color:#f1cc8d;font-size:clamp(27px,3vw,36px);line-height:1.25;font-weight:850}
-.loan-monthly-label{margin-top:18px}
-.loan-result p{color:#d2e1ec;font-size:12px;line-height:1.6;margin:16px 0 0}
-@media(max-width:850px){.finance-container{grid-template-columns:1fr;gap:30px}.loan-calculator{padding:30px}}
-@media(max-width:520px){.finance-section{padding:48px 0}.finance-container{width:calc(100% - 28px)}.finance-lead{font-size:16px}.finance-note{padding:20px;margin-top:24px}.loan-calculator{padding:24px 20px;border-radius:20px}.loan-field input{min-height:54px}.loan-result{padding:20px}}
-</style>
-
 <script>
-(function(){
-  const price=document.getElementById("loan-price");
-  const equity=document.getElementById("loan-equity");
-  const rate=document.getElementById("loan-rate");
-  const years=document.getElementById("loan-years");
-  const amountOut=document.getElementById("loan-amount");
-  const monthlyOut=document.getElementById("loan-monthly");
-  const fmt=(n,d)=>new Intl.NumberFormat("vi-VN",{minimumFractionDigits:d,maximumFractionDigits:d}).format(n);
-  function calculate(){
-    const priceValue=Math.max(0,Number(price.value)||0);
-    const equityValue=Math.min(100,Math.max(0,Number(equity.value)||0));
-    const annualRate=Math.max(0,Number(rate.value)||0);
-    const yearValue=Math.max(1,Number(years.value)||1);
-    const principal=priceValue*(1-equityValue/100);
-    const months=yearValue*12;
-    const monthlyRate=annualRate/1200;
-    const payment=monthlyRate===0?principal/months:principal*monthlyRate/(1-Math.pow(1+monthlyRate,-months));
-    amountOut.textContent=fmt(principal,2)+" tỷ";
-    monthlyOut.textContent=fmt(payment*1000,1)+" triệu";
-  }
-  [price,equity,rate,years].forEach(el=>el.addEventListener("input",calculate));
-  calculate();
-</script>
 <!-- ===== FAQ ===== -->
 <section class="section alt" id="faq">
   <div class="wrap">
